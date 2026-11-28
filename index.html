@@ -698,9 +698,20 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #c4
 </style>
 
 <style id="joker-join-premium-and-why-banners">
-/* لصق بنر «لسنا الوحيدين لكن الأفضل» مع بنر «ليش يختارونا» مباشرة */
-#storePage .joker-premium-banner{margin-bottom:0!important}
-#storePage .joker-why-us-art{margin-top:0!important}
+/* إزالة الفراغ فعلياً بين البنرين: تجاوز قاعدة margin الأعلى أولوية */
+#storePage section.hero-banner.joker-premium-banner,
+#storePage #jokerPremiumBanner.hero-banner.joker-premium-banner{
+  margin-top:0!important;
+  margin-bottom:0!important;
+  margin-block-start:0!important;
+  margin-block-end:0!important;
+  padding-bottom:0!important;
+}
+#storePage section.why-us.joker-why-us-art{
+  margin-top:0!important;
+  margin-block-start:0!important;
+  padding-top:0!important;
+}
 </style>
 </head>
 <body>
