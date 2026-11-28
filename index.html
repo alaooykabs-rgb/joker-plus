@@ -656,17 +656,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #c4
 #storePage .joker-banner-app-motion{position:absolute!important;inset:0!important;z-index:4!important;pointer-events:none!important;overflow:hidden!important}
 #storePage .joker-banner-app-float{
  position:absolute!important;left:var(--app-x)!important;top:var(--app-y)!important;width:10.95%!important;height:auto!important;
- max-width:none!important;display:block!important;object-fit:contain!important;transform:translate(-50%,-50%)!important;
+ max-width:none!important;display:block!important;object-fit:contain!important;transform:translate(-50%,-50%);
  animation:jokerAppFloat 4.6s ease-in-out var(--app-delay,0s) infinite!important;
  filter:drop-shadow(0 0 8px #a77ad044)!important;will-change:transform!important;
 }
 #storePage .joker-banner-app-float.app-facebook{animation-name:jokerAppFloatA!important}
 #storePage .joker-banner-app-float.app-x,#storePage .joker-banner-app-float.app-gta,#storePage .joker-banner-app-float.app-whatsapp{animation-name:jokerAppFloatB!important}
 #storePage .joker-banner-app-float.app-pubg,#storePage .joker-banner-app-float.app-youtube,#storePage .joker-banner-app-float.app-telegram{animation-name:jokerAppFloatC!important}
-@keyframes jokerAppFloat{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-1deg) scale(1)}50%{transform:translate(-50%,-50%) translateY(-7px) rotate(2deg) scale(1.025)}}
-@keyframes jokerAppFloatA{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-2deg)}50%{transform:translate(-50%,-50%) translateY(-9px) rotate(2deg) scale(1.03)}}
-@keyframes jokerAppFloatB{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(2deg)}50%{transform:translate(-50%,-50%) translateY(7px) rotate(-2deg) scale(1.02)}}
-@keyframes jokerAppFloatC{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-1deg)}50%{transform:translate(-50%,-50%) translateY(-5px) rotate(3deg) scale(1.025)}}
+@keyframes jokerAppFloat{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-1deg) scale(1)}50%{transform:translate(-50%,-50%) translateY(-13px) rotate(3deg) scale(1.04)}}
+@keyframes jokerAppFloatA{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-2deg)}50%{transform:translate(-50%,-50%) translateY(-15px) rotate(3deg) scale(1.04)}}
+@keyframes jokerAppFloatB{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(2deg)}50%{transform:translate(-50%,-50%) translateY(11px) rotate(-3deg) scale(1.035)}}
+@keyframes jokerAppFloatC{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-1deg)}50%{transform:translate(-50%,-50%) translateY(-10px) rotate(4deg) scale(1.04)}}
 #storePage .hero-banner.joker-premium-banner .hero-banner-admin{z-index:8!important}
 @media(max-width:600px){
  #storePage .hero-banner.joker-premium-banner{width:100%!important;margin:0 auto 18px!important}
