@@ -6255,6 +6255,63 @@ window.addEventListener("load",function(){addTab();loadPublicPriceSettings();});
 })();
 </script>
 
+
+<style id="joker-store-static-background-fix">
+/* تثبيت خلفيات المتجر مع الإبقاء على حركات العناصر والزخارف */
+body::before,
+body::after,
+.hero-banner,
+.hero-banner::before,
+.hero-phone-scene::before,
+.social-stage::before,
+.apps-plus-stage::before,
+.snap-plus-stage::before,
+.game-zone-stage::before,
+.tv-screen::after {
+  animation: none !important;
+}
+.hero-banner { filter: none !important; }
+</style>
+<script id="joker-admin-exit-and-home-refresh-fix">
+(function () {
+  "use strict";
+
+  /* عند الخروج من لوحة الإدارة: ارجع إلى أعلى المتجر بدل موضع الأقسام */
+  var previousCloseInfoPage = window.closeInfoPage;
+  if (typeof previousCloseInfoPage === "function") {
+    window.closeInfoPage = function () {
+      var adminWasOpen = !!document.getElementById("adminPage") &&
+                         !document.getElementById("adminPage").hidden;
+      var result = previousCloseInfoPage.apply(this, arguments);
+      if (adminWasOpen) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+            if (typeof window.setActiveNav === "function") {
+              window.setActiveNav("home");
+            }
+          });
+        });
+      }
+      return result;
+    };
+  }
+
+  /* الضغط على الرئيسية يعيد تحميل المتجر فعلياً من البداية */
+  var previousNavGo = window.navGo;
+  window.navGo = function (name) {
+    if (name === "home") {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      window.location.reload();
+      return;
+    }
+    if (typeof previousNavGo === "function") {
+      return previousNavGo.apply(this, arguments);
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
 
