@@ -5459,6 +5459,23 @@ content.innerHTML = `<div class="fc27-details-wrap ghost-yotei-details">
 content.innerHTML=createService(product,{compact:false,detail:true});
 content.querySelectorAll(".service").forEach(card=>{card.style.maxWidth="100%";card.style.width="100%";card.style.margin="0 auto";});
 }
+/* زر موحد أنيق داخل تفاصيل كل منتج لا يملك زر إضافة مخصص */
+if(!content.querySelector(".add-cart-button")){
+const detailCart=document.createElement("div");
+detailCart.className="cart-add-row joker-detail-cart-row";
+detailCart.style.cssText="display:flex;justify-content:center;margin:22px 0 6px;padding:0 4px;";
+const addButton=document.createElement("button");
+addButton.type="button";
+addButton.className="add-cart-button joker-detail-add-button";
+addButton.textContent="＋ أضف إلى السلة";
+addButton.dataset.title=String(product.title||"منتج من JOKER PLUS");
+addButton.dataset.price=String(product.price??product.final_price??product.amount??"");
+addButton.dataset.productId=String(product.id??"");
+addButton.setAttribute("onclick","addToCartFromButton(this,event)");
+addButton.style.cssText="width:100%;max-width:420px;min-height:54px;border-radius:16px;font-size:16px;font-weight:800;letter-spacing:.1px;box-shadow:0 8px 24px rgba(0,0,0,.24);";
+detailCart.appendChild(addButton);
+content.appendChild(detailCart);
+}
 openInfoPage("gta6DetailsPage");
 if(String(product.id||"")==="joker-game-ghost-yotei")updateGhostYoteiPrice();
 if(typeof syncCartAddButtons==="function")syncCartAddButtons();
@@ -6297,49 +6314,64 @@ button,a,.nav-item{touch-action:manipulation}
   "use strict";
   var pageIds=["packagesPage","noticePage","faqPage","refundPage","ordersPage","searchPage","notificationsPage","adminPage","storeRegionsPage","storeRegionItemsPage","jokerPrivateShowroomPage","snapArcProductPage","gameZoneProductsPage","jokerVisualCategoryPage","gta6DetailsPage"];
 
-  function adminIsVisible(){
-    var n=document.getElementById("adminPage");
-    return !!(n && !n.hidden);
+  function visibleInfoPage(){
+    return pageIds.some(function(id){
+      var node=document.getElementById(id);
+      return !!(node && !node.hidden);
+    });
   }
   function showStoreAtTop(){
     pageIds.forEach(function(id){
-      var n=document.getElementById(id);
-      if(n) n.hidden=true;
+      var node=document.getElementById(id);
+      if(node) node.hidden=true;
     });
     var store=document.getElementById("storePage");
     if(store) store.hidden=false;
     if(typeof window.setActiveNav==="function") window.setActiveNav("home");
-    /* إلغاء أي تمرير متحرك أو مؤجل بدأته الدوال القديمة */
-    try{window.scrollTo(0,0);}catch(_){}
+    try{window.scrollTo({top:0,behavior:"auto"});}catch(_){}
     document.documentElement.scrollTop=0;
     document.body.scrollTop=0;
   }
 
-  /* الخروج من أي صفحة معلومات: خروج الأدمن يرجع لبداية المتجر حصراً */
+  /* الرجوع من لوحة الإدارة يعيد المتجر إلى بدايته مباشرة */
   window.closeInfoPage=function(){
-    if(adminIsVisible()){
-      showStoreAtTop();
-      return;
-    }
-    if(typeof window.returnToStoreSections==="function"){
-      return window.returnToStoreSections();
-    }
     showStoreAtTop();
   };
   window.returnToStoreSections=function(){
     showStoreAtTop();
   };
 
-  /* إعادة تحميل حقيقية وفورية من زر الرئيسية، دون حركة صعود مرئية */
-  var originalNavGo=window.navGo;
+  /*
+   * الرئيسية من صفحة داخلية: عودة سلسة للمتجر دون إعادة تحميل.
+   * الرئيسية وأنت بالفعل في واجهة المتجر: تحديث كامل وفوري.
+   */
+  var previousNavGo=window.navGo;
   window.navGo=function(name){
-    if(name==="home"){
-      try{sessionStorage.setItem("joker_force_home_top_once","1");}catch(_){}
-      try{if("scrollRestoration" in history) history.scrollRestoration="manual";}catch(_){}
-      window.location.reload();
+    if(name!=="home"){
+      if(typeof previousNavGo==="function") return previousNavGo.apply(this,arguments);
       return;
     }
-    if(typeof originalNavGo==="function") return originalNavGo.apply(this,arguments);
+
+    var detail=document.getElementById("plusPackageDetailPage");
+    var onDetail=!!(detail && !detail.hidden);
+    var onInfo=visibleInfoPage();
+    var store=document.getElementById("storePage");
+    var storeVisible=!!(store && !store.hidden);
+
+    if(onInfo || onDetail || !storeVisible){
+      if(onDetail && typeof window.closePlusPackageDetails==="function"){
+        try{window.closePlusPackageDetails();}catch(_){}
+      }
+      showStoreAtTop();
+      return;
+    }
+
+    /* لا توجد صفحة داخلية ظاهرة: المستخدم بالفعل في الرئيسية */
+    try{
+      if("scrollRestoration" in history) history.scrollRestoration="manual";
+      sessionStorage.setItem("joker_force_home_top_once","1");
+    }catch(_){}
+    window.location.reload();
   };
 
   function forceTopAfterReload(){
@@ -6349,13 +6381,8 @@ button,a,.nav-item{touch-action:manipulation}
       if(shouldTop) sessionStorage.removeItem("joker_force_home_top_once");
     }catch(_){}
     if(!shouldTop) return;
-    if("scrollRestoration" in history) history.scrollRestoration="manual";
+    try{if("scrollRestoration" in history) history.scrollRestoration="manual";}catch(_){}
     showStoreAtTop();
-    requestAnimationFrame(function(){
-      window.scrollTo(0,0);
-      document.documentElement.scrollTop=0;
-      document.body.scrollTop=0;
-    });
   }
   window.addEventListener("pageshow",forceTopAfterReload);
   if(document.readyState==="loading"){
