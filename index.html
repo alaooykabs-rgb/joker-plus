@@ -5476,6 +5476,25 @@ addButton.style.cssText="width:100%;max-width:420px;min-height:54px;border-radiu
 detailCart.appendChild(addButton);
 content.appendChild(detailCart);
 }
+/* ترتيب موحّد: زر السلة يأتي مباشرة أسفل السعر/اختيار السعر في كل تفاصيل الألعاب */
+(function(){
+ const buyButton=content.querySelector(".add-cart-button");
+ const priceNode=content.querySelector(".game-option-price, .price, .package-price, [data-product-price]");
+ if(buyButton){
+   buyButton.classList.add("joker-detail-primary-buy");
+   buyButton.setAttribute("aria-label","أضف هذا المنتج إلى سلة التسوق");
+   if(priceNode&&priceNode.parentNode){
+     const row=buyButton.closest(".cart-add-row, .joker-detail-cart-row")||buyButton;
+     priceNode.insertAdjacentElement("afterend",row);
+     row.classList.add("joker-detail-buy-placement");
+   }else{
+     const wrap=buyButton.closest(".cart-add-row, .joker-detail-cart-row")||buyButton;
+     wrap.classList.add("joker-detail-buy-placement");
+   }
+ }
+ const detailCopy=content.querySelectorAll(".fc27-copy");
+ detailCopy.forEach(function(block){block.classList.add("joker-detail-content-card");});
+})();
 openInfoPage("gta6DetailsPage");
 if(String(product.id||"")==="joker-game-ghost-yotei")updateGhostYoteiPrice();
 if(typeof syncCartAddButtons==="function")syncCartAddButtons();
@@ -6140,6 +6159,32 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .fc27-warning{padding:12px;border:1px solid rgba(239,71,94,.5);border-radius:11px;background:rgba(139,24,45,.17);color:#ffe0e5}.fc27-warning p{margin:4px 0 0}
 .fc27-add-button{width:100%;margin-top:2px;background:linear-gradient(135deg,#8c18d8,#c52c53)!important;border:1px solid #f08091!important;color:#fff!important}
 .fc27-details-button{border-color:rgba(222,65,89,.65)!important;background:linear-gradient(135deg,#35105c,#541b32)!important;color:#ffe5e9!important}
+
+/* JOKER PLUS — Premium product detail presentation */
+#gta6DetailsPage{padding:clamp(10px,2.5vw,24px) 12px 110px;background:radial-gradient(ellipse at 50% 0%,rgba(112,31,72,.20),transparent 48%),#08070b}
+#gta6DetailsPage .info-panel{width:min(100%,820px)!important;max-width:820px!important;margin:clamp(10px,2vw,22px) auto!important;padding:clamp(14px,3vw,26px)!important;border:1px solid rgba(211,65,91,.28)!important;border-radius:24px!important;background:linear-gradient(155deg,rgba(28,18,30,.98),rgba(11,10,15,.98))!important;box-shadow:0 22px 65px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.045)!important;overflow:hidden}
+#gta6DetailsPage .info-panel>div:first-child{padding:10px 8px 18px!important;margin-bottom:18px!important;border-bottom:1px solid rgba(255,255,255,.09)}
+#gta6DetailsTitle{font-size:clamp(23px,5vw,34px)!important;font-weight:1000!important;letter-spacing:-.4px;color:#fff!important;text-shadow:0 4px 24px rgba(203,49,83,.22)}
+#gta6DetailsContent{direction:rtl;text-align:right;display:grid;gap:16px}
+#gta6DetailsContent .fc27-details-wrap{gap:16px}
+#gta6DetailsContent .fc27-device-box{padding:16px;border-radius:17px;background:linear-gradient(135deg,rgba(103,25,52,.25),rgba(50,24,67,.28));border:1px solid rgba(225,91,116,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+#gta6DetailsContent .fc27-device-box select{min-height:48px;border-radius:12px;background-color:#100d16;border:1px solid rgba(225,91,116,.48);font-size:14px}
+#gta6DetailsContent .game-option-price{margin:0!important;min-height:52px;display:flex;align-items:center;justify-content:center;padding:12px 16px;border:1px solid rgba(226,91,118,.42);border-radius:15px;background:linear-gradient(110deg,rgba(115,25,56,.32),rgba(63,29,84,.3));font-size:clamp(17px,4vw,21px);font-weight:1000;color:#fff0f3;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#gta6DetailsContent .joker-detail-buy-placement{display:block!important;width:100%;margin:-5px 0 5px!important;padding:0!important}
+#gta6DetailsContent .joker-detail-primary-buy{width:100%!important;max-width:none!important;min-height:58px!important;margin:0!important;padding:14px 20px!important;display:flex!important;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,190,202,.55)!important;border-radius:16px!important;background:linear-gradient(110deg,#9c2049 0%,#d83e5d 52%,#a32652 100%)!important;color:#fff!important;font-size:17px!important;font-weight:1000!important;letter-spacing:.1px;box-shadow:0 10px 28px rgba(178,35,75,.28),inset 0 1px 0 rgba(255,255,255,.2)!important;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+#gta6DetailsContent .joker-detail-primary-buy:before{content:"🛒";font-size:18px}
+#gta6DetailsContent .joker-detail-primary-buy:active{transform:scale(.985);filter:brightness(1.08)}
+#gta6DetailsContent .joker-detail-primary-buy.is-added{background:linear-gradient(110deg,#176b49,#23966a)!important;border-color:#67d5a6!important;box-shadow:0 9px 24px rgba(20,150,99,.22)!important}
+#gta6DetailsContent .fc27-copy{padding:clamp(15px,3vw,21px);border-radius:17px;border:1px solid rgba(177,130,198,.2);background:linear-gradient(155deg,rgba(34,25,43,.82),rgba(13,12,18,.92));font-size:14px;line-height:2;color:#e9e1ed}
+#gta6DetailsContent .fc27-copy h2{font-size:19px;color:#fff;margin:0 0 12px}
+#gta6DetailsContent .fc27-copy h3{margin:21px 0 9px;padding:8px 12px;border-right:3px solid #d83e5d;border-radius:0 8px 8px 0;background:rgba(195,48,83,.08);color:#ffe1e7;font-size:15px}
+#gta6DetailsContent .fc27-copy p{margin:0 0 12px}
+#gta6DetailsContent .fc27-copy ol{padding-right:23px;margin:8px 0 15px}
+#gta6DetailsContent .fc27-copy li{padding:4px 0}
+#gta6DetailsContent .fc27-warning{margin:15px 0;padding:14px;border-radius:13px}
+#gta6DetailsPage .packages-back-button{border:1px solid rgba(226,91,118,.3);border-radius:12px;background:rgba(35,20,31,.8);padding:10px 14px}
+@media(max-width:480px){#gta6DetailsPage .info-panel{border-radius:19px!important;padding:13px!important}#gta6DetailsContent .joker-detail-primary-buy{min-height:55px!important;font-size:16px!important}#gta6DetailsContent .fc27-copy{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#gta6DetailsContent .joker-detail-primary-buy{transition:none}}
 </style>
 
 <style id="joker-admin-prices-style">
