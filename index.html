@@ -2333,9 +2333,28 @@ try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems)); } catch
 renderCart();
 }
 function cartPrice(value) {
-const normalized = String(value ?? "").replace(/[^0-9.]/g,"");
+const raw = String(value ?? "").trim().replace(/[^0-9,.-]/g,"");
+const normalized = raw.includes(",") && !raw.includes(".") ? raw.replace(",", ".") : raw.replace(/,/g,"");
 const amount = Number.parseFloat(normalized);
 return Number.isFinite(amount) ? amount : 0;
+}
+function refreshCartPrices() {
+const managed=window.jokerGetManagedPrice;
+const gameKeys={
+"joker-game-gtavi":["gtav.store","10.700"],"joker-game-gtavi-store":["gtav.store","10.700"],"joker-game-gtavi-main":["gtav.main","16.000"],
+"joker-game-fc27-store":["fc27.store","6.900"],"joker-game-fc27-main":["fc27.main","9.900"],
+"joker-game-beamng-store":["beamng.store","4.000"],"joker-game-beamng-private":["beamng.private","6.000"],
+"joker-game-cod-mw4-store":["mw4.store","7.000"],"joker-game-cod-mw4-private":["mw4.private","13.000"],
+"joker-game-ghost-yotei-store":["ghost-yotei.store","7.500"],"joker-game-ghost-yotei-main":["ghost-yotei.main","10.000"]
+};
+cartItems.forEach(function(item){
+const mapped=gameKeys[String(item.key||"")];
+if(mapped&&typeof managed==="function"){item.price=managed(mapped[0],mapped[1]);return;}
+const productId=String(item.productId||item.key||"");
+const products=Array.isArray(window.storeItemsCache)?window.storeItemsCache:[];
+const product=products.find(function(p){return String(p.id||"")===productId;});
+if(product&&product.price!==undefined&&product.price!==null)item.price=String(product.price);
+});
 }
 function cartButtonKey(button) {
 const title = button.dataset.title || "منتج من JOKER PLUS";
@@ -2369,7 +2388,7 @@ if(cartItems.some(item => item.key === key)) {
 syncCartAddButtons();
 return;
 }
-cartItems.push({key,title,price,quantity:1});
+cartItems.push({key,title,price,productId:String(button.dataset.productId||""),quantity:1});
 saveCart();
 showCartToast();
 const row = button.closest(".cart-add-row");
@@ -2391,6 +2410,7 @@ if(cartItems[index].quantity <= 0) cartItems.splice(index,1);
 saveCart();
 }
 function renderCart() {
+refreshCartPrices();
 const count = cartItems.reduce((sum,item) => sum + Number(item.quantity || 0),0);
 const countNode = document.getElementById("cartCount");
 const itemsNode = document.getElementById("cartItems");
@@ -2769,8 +2789,8 @@ const detail = !!(opts && opts.detail);
 const isSnapArc = String(item.id || "") === "joker-snaparc-monthly";
 const isNewGameCard = String(item.id || "").startsWith("joker-game-") && String(item.section_key || "") === "gamezone";
 const title = String(item.title || "منتج من JOKER PLUS");
-const gameOuterPrices = {"joker-game-beamng":"6.00","joker-game-fc27":"9.90","joker-game-gtavi":"10.00","joker-game-cod-mw4":"13.00","joker-game-ghost-yotei":"10.00"};
-const price = String(String(item.id||"")==="joker-game-ghost-yotei" && window.jokerGetManagedPrice ? window.jokerGetManagedPrice("ghost-yotei.main","10.000") : (gameOuterPrices[String(item.id || "")] ?? item.price ?? ""));
+const gameOuterPrices = {"joker-game-beamng":"6.000","joker-game-fc27":"9.900","joker-game-gtavi":"10.700","joker-game-cod-mw4":"13.000","joker-game-ghost-yotei":"10.000"};
+const price = String(String(item.id||"")==="joker-game-ghost-yotei" && window.jokerGetManagedPrice ? window.jokerGetManagedPrice("ghost-yotei.main","10.000") : (String(item.id||"")==="joker-game-gtavi" && window.jokerGetManagedPrice ? window.jokerGetManagedPrice("gtav.store","10.700") : (gameOuterPrices[String(item.id || "")] ?? item.price ?? "")));
 const isFc27 = String(item.id || "") === "joker-game-fc27";
 const isGtaV = String(item.id || "") === "joker-game-gtavi";
 const descriptionMarkup = isNewGameCard
@@ -5374,7 +5394,7 @@ if(!title||!content)return;
 title.textContent=String(product.title||"تفاصيل المنتج");
 if(String(product.id||"")==="joker-game-gtavi"){
 content.innerHTML = `<div class="fc27-details-wrap joker-gta-details">
-<div class="fc27-device-box"><label for="gtaVMode">اختر طريقة اللعب <b>*</b></label><select id="gtaVMode" onchange="updateGtaVPrice()"><option value="">اختر من الخيارات</option><option value="main">PS5 (تلعبها بحسابك الأساسي) — 16 د.ك</option><option value="store">PS5 (تلعبها بحساب المتجر) — 10 د.ك</option></select></div><div class="game-option-price" id="gtaVOptionPrice">اختر طريقة اللعب لعرض السعر</div>
+<div class="fc27-device-box"><label for="gtaVMode">اختر طريقة اللعب <b>*</b></label><select id="gtaVMode" onchange="updateGtaVPrice()"><option value="">اختر من الخيارات</option><option value="main">PS5 (تلعبها بحسابك الأساسي) — 16 د.ك</option><option value="store">PS5 (تلعبها بحساب المتجر) — 10.700 د.ك</option></select></div><div class="game-option-price" id="gtaVOptionPrice">اختر طريقة اللعب لعرض السعر</div>
 <div class="fc27-copy">
 <h3>طريقة التسليم</h3><p>راح أعطيك حساب تنسخ اللعبة منه وتفعل الحساب عندك وتلعب بحسابك الرئيسي فقط، بدون ما تغير معلومات الحساب، لأن الحساب راح يكون مشترك بينك وبين شخص آخر.</p>
 <h3>خيار جهازك مهم من خانة الخيارات</h3><p><strong>خيار PS5:</strong> تنسخ وتلعب بحسابك بدون ما تلعب بحساب المتجر.</p><p><strong>خيار تلعب بحساب المتجر:</strong> تلعب بحساب المتجر بدون تمكين أو تفعيل.</p>
@@ -5471,7 +5491,7 @@ addButton.textContent="＋ أضف إلى السلة";
 addButton.dataset.title=String(product.title||"منتج من JOKER PLUS");
 addButton.dataset.price=String(product.price??product.final_price??product.amount??"");
 addButton.dataset.productId=String(product.id??"");
-addButton.setAttribute("onclick","addToCartFromButton(this,event)");
+addButton.setAttribute("onclick",String(product.id||"")==="joker-game-gtavi"?"addGtaVToCart(this,event)":"addToCartFromButton(this,event)");
 addButton.style.cssText="width:100%;max-width:420px;min-height:54px;border-radius:16px;font-size:16px;font-weight:800;letter-spacing:.1px;box-shadow:0 8px 24px rgba(0,0,0,.24);";
 detailCart.appendChild(addButton);
 content.appendChild(detailCart);
@@ -5510,7 +5530,19 @@ button.textContent="✓ تمت الإضافة";button.classList.add("is-added");
 }
 function setGameOptionPrice(id,price){const node=document.getElementById(id);if(node)node.textContent=price?"السعر: "+price+" د.ك":"اختر طريقة اللعب لعرض السعر";}
 function updateFC27Price(){const el=document.getElementById("fc27Device");const p=window.jokerGetManagedPrice;if(el&&el.options.length>2&&p){el.options[1].textContent="PS5 (تلعبها بحساب المتجر) — "+p("fc27.store","6.90")+" د.ك";el.options[2].textContent="PS5 (تلعبها بحسابك الأساسي) — "+p("fc27.main","9.90")+" د.ك";}setGameOptionPrice("fc27OptionPrice",el&&el.value?(p?p("fc27."+el.value,el.value==="store"?"6.90":"9.90"):(el.value==="store"?"6.90":"9.90")):"");}
-function updateGtaVPrice(){const el=document.getElementById("gtaVMode");const p=window.jokerGetManagedPrice;if(el&&el.options.length>2&&p){el.options[1].textContent="PS5 (تلعبها بحسابك الأساسي) — "+p("gtav.main","16.00")+" د.ك";el.options[2].textContent="PS5 (تلعبها بحساب المتجر) — "+p("gtav.store","10.00")+" د.ك";}setGameOptionPrice("gtaVOptionPrice",el&&el.value?(p?p("gtav."+el.value,el.value==="store"?"10.00":"16.00"):(el.value==="store"?"10.00":"16.00")):"");}
+function updateGtaVPrice(){const el=document.getElementById("gtaVMode");const p=window.jokerGetManagedPrice;const store=p?p("gtav.store","10.700"):"10.700";const main=p?p("gtav.main","16.000"):"16.000";if(el&&el.options.length>2){el.options[1].textContent="PS5 (تلعبها بحسابك الأساسي) — "+main+" د.ك";el.options[2].textContent="PS5 (تلعبها بحساب المتجر) — "+store+" د.ك";}setGameOptionPrice("gtaVOptionPrice",el&&el.value?(el.value==="store"?store:main):"");}
+function addGtaVToCart(button,event){
+if(event){event.preventDefault();event.stopPropagation();}
+const select=document.getElementById("gtaVMode");
+if(!select||!select.value){if(select){select.focus();select.style.borderColor="#ff5268";}alert("يرجى اختيار طريقة اللعب أولاً.");return;}
+const mode=select.value,managed=window.jokerGetManagedPrice;
+const price=managed?managed("gtav."+mode,mode==="store"?"10.700":"16.000"):(mode==="store"?"10.700":"16.000");
+const label=mode==="store"?"تلعبها بحساب المتجر":"تلعبها بحسابك الأساسي",key="joker-game-gtavi-"+mode;
+const existing=cartItems.find(function(item){return item.key===key;});
+if(existing){existing.price=price;saveCart();showCartToast();return;}
+cartItems.push({key:key,title:"GTA V - "+label,price:price,productId:"joker-game-gtavi",quantity:1});
+saveCart();showCartToast();button.textContent="✓ تمت الإضافة";button.classList.add("is-added");
+}
 function updateBeamngPrice(){const el=document.getElementById("beamngMode");const p=window.jokerGetManagedPrice;if(el&&el.options.length>1&&p){el.options[0].textContent="PS5 (تلعبها بحساب المتجر) — "+p("beamng.store","4.00")+" د.ك";el.options[1].textContent="PS5 (تلعبها بحسابك الأساسي) — "+p("beamng.private","6.00")+" د.ك";}setGameOptionPrice("beamngOptionPrice",el&&el.value?(p?p("beamng."+el.value,el.value==="store"?"4.00":"6.00"):(el.value==="store"?"4.00":"6.00")):"");}
 function updateMW4Caption(){
 const select=document.getElementById("mw4Caption");
