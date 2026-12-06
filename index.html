@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#09080c">
+<meta name="theme-color" content="#08080B">
 <link rel="preconnect" href="https://mezczzzberxjghdrfdvb.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
@@ -6438,118 +6438,184 @@ button,a,.nav-item{touch-action:manipulation}
 })();
 </script>
 
-<style id="joker-plus-premium-refinement">
-/* JOKER PLUS — refined visual layer. Existing markup, data and application logic remain untouched. */
+
+<style id="joker-plus-black-purple-red-identity">
+/* JOKER PLUS — Black / Purple / Red visual identity. CSS-only layer; store logic and content are preserved. */
 :root{
-  --bg:#09080c!important;--purple:#4b246d!important;--purple-light:#c0a0df!important;
-  --white:#f7f4fa!important;--muted:#aaa3b3!important;--border:#33233f!important;
-  --jp-ink:#09080c;--jp-panel:#121016;--jp-panel-raised:#19141f;
-  --jp-line:rgba(218,195,239,.13);--jp-accent:#b58bd9;--jp-accent-soft:rgba(181,139,217,.12);
+  --bg:#08080B!important;
+  --purple:#7137C8!important;
+  --purple-light:#A56BFF!important;
+  --red:#D62945!important;
+  --white:#F6F3FA!important;
+  --muted:#AAA4B2!important;
+  --border:#2A2531!important;
+  --jp-black:#08080B;
+  --jp-surface:#111015;
+  --jp-surface-2:#17131C;
+  --jp-purple:#7137C8;
+  --jp-purple-bright:#A56BFF;
+  --jp-red:#D62945;
+  --jp-line:rgba(165,107,255,.19);
+  --jp-red-line:rgba(214,41,69,.28);
 }
-html{background:var(--jp-ink)!important;scroll-padding-top:88px}
-body{background:radial-gradient(ellipse at 50% -18%,rgba(79,35,111,.22),transparent 44%),var(--jp-ink)!important;color:var(--white)!important;font-family:'Tajawal',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:0!important}
+html{background:var(--jp-black)!important;scroll-padding-top:88px}
+body{
+  color:var(--white)!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(113,55,200,.13),transparent 34%),
+    radial-gradient(ellipse at 96% 18%,rgba(214,41,69,.075),transparent 27%),
+    var(--jp-black)!important;
+  font-family:'Tajawal',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+  letter-spacing:0!important;
+}
 button,input,textarea,select{font-family:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
-:where(button,a,input,textarea,select):focus-visible{outline:2px solid var(--jp-accent)!important;outline-offset:3px!important}
+:where(button,a,input,textarea,select):focus-visible{outline:2px solid var(--jp-purple-bright)!important;outline-offset:3px!important}
+::selection{background:rgba(113,55,200,.48);color:#fff}
 
-/* Brand header: quiet, deliberate hierarchy rather than a generic app bar. */
-.header-brand-row{gap:13px!important}
-.header-brand-name{font-weight:900!important;letter-spacing:.35px!important;text-shadow:0 2px 18px #0009!important}
-.header-brand-name span{color:var(--jp-accent)!important}
-.header-emblem{filter:drop-shadow(0 5px 14px #0009)!important}
-main{max-width:1180px!important;padding:14px 22px 72px!important}
-.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 17px!important;padding-bottom:11px;border-bottom:1px solid var(--jp-line)}
-.section-heading h2{font-size:clamp(19px,2.2vw,24px)!important;font-weight:900!important;letter-spacing:-.35px;line-height:1.35}
-.section-heading span{font-size:10px!important;letter-spacing:1.6px;color:#9a8ca7!important}
+/* Brand: confident wordmark, no oversized neon effects. */
+.header-brand-row{gap:12px!important}
+.header-brand-name{font-family:'Tajawal',sans-serif!important;font-weight:900!important;letter-spacing:.45px!important;color:#fff!important;text-shadow:0 3px 18px #000!important}
+.header-brand-name span{color:var(--jp-purple-bright)!important}
+.header-emblem{filter:drop-shadow(0 5px 12px rgba(113,55,200,.24))!important}
+.joker-topbar{
+  background:rgba(8,8,11,.96)!important;
+  border-bottom:1px solid rgba(165,107,255,.22)!important;
+  box-shadow:0 9px 28px rgba(0,0,0,.38)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.joker-topbar button:focus-visible,.joker-side-menu button:focus-visible{outline-color:var(--jp-purple-bright)!important}
+main{max-width:1200px!important;padding:16px 22px 78px!important}
 
-/* Hero: keep a distinctive Joker atmosphere, but remove the excessive glow. */
-.hero-banner{position:relative;max-width:1110px!important;min-height:340px!important;margin:16px auto 34px!important;padding:34px clamp(20px,4vw,48px)!important;overflow:hidden;border:1px solid rgba(190,151,220,.22)!important;border-radius:23px!important;background:linear-gradient(112deg,#15101b 0%,#100d15 54%,#1d1127 100%)!important;box-shadow:0 22px 55px #0008,inset 0 1px 0 #ffffff0a!important}
-.hero-banner::before{opacity:.32!important}
-.hero-banner::after{opacity:.18!important}
+/* Hero: preserve the signature phone scene, but give it a darker, more composed stage. */
+.hero-banner{
+  max-width:1110px!important;min-height:350px!important;
+  margin:15px auto 32px!important;padding:34px clamp(20px,4vw,48px)!important;
+  border:1px solid rgba(165,107,255,.25)!important;border-radius:21px!important;
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(113,55,200,.20),transparent 35%),
+    radial-gradient(ellipse at 18% 82%,rgba(214,41,69,.105),transparent 30%),
+    linear-gradient(115deg,#0D0C11 0%,#121019 55%,#0A090D 100%)!important;
+  box-shadow:0 24px 58px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.hero-banner::before{border-color:rgba(165,107,255,.13)!important;box-shadow:none!important;opacity:.6}
+.hero-banner::after{border-color:rgba(214,41,69,.12)!important;box-shadow:none!important;opacity:.55}
 .hero-content{gap:clamp(18px,4vw,46px)!important}
 .hero-message{max-width:440px!important}
-.hero-slogan{color:#fbf8ff!important;font-size:clamp(23px,3.2vw,34px)!important;font-weight:900!important;line-height:1.55!important;text-shadow:0 3px 20px #0009!important}
-.hero-line{width:48px!important;height:2px!important;margin-top:18px!important;background:linear-gradient(90deg,var(--jp-accent),transparent)!important;box-shadow:none!important}
-.hero-phone-scene{filter:drop-shadow(0 18px 25px #0008)}
-.hero-phone{box-shadow:0 22px 44px #000a!important}
-.hero-floating-app{box-shadow:0 9px 22px #0009!important}
+.hero-slogan{color:#fff!important;font-size:clamp(23px,3.25vw,35px)!important;font-weight:900!important;line-height:1.55!important;text-shadow:0 3px 20px #000!important}
+.hero-line{width:58px!important;height:3px!important;margin:18px auto 0!important;border-radius:3px!important;background:linear-gradient(90deg,var(--jp-purple),var(--jp-purple-bright) 58%,var(--jp-red))!important;box-shadow:0 0 13px rgba(113,55,200,.23)!important}
+.hero-phone-scene::before{background:rgba(113,55,200,.32)!important;filter:blur(68px)!important}
+.hero-phone-scene::after{border-color:rgba(165,107,255,.12)!important;box-shadow:none!important}
+.hero-phone{box-shadow:0 22px 44px rgba(0,0,0,.72),0 0 25px rgba(113,55,200,.12)!important}
+.hero-phone-logo svg{filter:drop-shadow(0 0 13px rgba(165,107,255,.32))!important}
+.hero-floating-app{box-shadow:0 10px 22px rgba(0,0,0,.72)!important}
 
-/* Preserve the original six-category layout: three columns, including on iPhone. */
-.sections{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(6px,1.6vw,14px)!important;align-items:start!important}
-.joker-image-category{border:1px solid rgba(218,195,239,.12)!important;border-radius:clamp(9px,2vw,17px)!important;box-shadow:0 10px 26px #0009!important;transition:transform .2s ease,border-color .2s ease,filter .2s ease!important}
-.joker-image-category:active{transform:scale(.98)!important}
-.section-card{background:linear-gradient(155deg,#19131f,#100e14)!important;border:1px solid rgba(190,151,220,.15)!important;border-radius:17px!important;box-shadow:0 12px 28px #0006,inset 0 1px 0 #ffffff08!important;overflow:hidden}
-.section-card h3,.section-card h4{font-weight:900!important;letter-spacing:-.15px}
-.section-card:hover{border-color:rgba(190,151,220,.38)!important;transform:translateY(-2px)}
+/* Section headings: stronger editorial hierarchy and quieter separators. */
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 17px!important;padding:0 0 11px!important;border-bottom:1px solid rgba(165,107,255,.18)!important}
+.section-heading h2{font-family:'Tajawal',sans-serif!important;font-size:clamp(19px,2.2vw,25px)!important;font-weight:900!important;letter-spacing:-.35px!important;line-height:1.4!important;color:#fff!important}
+.section-heading span{font-size:10px!important;letter-spacing:1.25px!important;color:#A99BB8!important}
+/* Intentionally do not redefine .sections grid: keep the exact original category layout and breakpoints. */
+.joker-image-category{border:1px solid rgba(165,107,255,.18)!important;border-radius:15px!important;box-shadow:0 10px 25px rgba(0,0,0,.48)!important;transition:transform .2s ease,border-color .2s ease,filter .2s ease!important}
+.joker-image-category:active{transform:scale(.985)!important}
+.section-card{
+  background:linear-gradient(155deg,#17131C 0%,#100E13 72%)!important;
+  border:1px solid rgba(165,107,255,.18)!important;border-radius:15px!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease!important;
+}
+.section-card h3,.section-card h4{font-family:'Tajawal',sans-serif!important;font-weight:900!important;color:#F8F5FC!important}
+.section-card:hover{border-color:rgba(165,107,255,.42)!important;transform:translateY(-2px)!important;box-shadow:0 16px 32px rgba(0,0,0,.5)!important}
 
-/* Store/product cards: separate surfaces and keep product artwork as the focus. */
-.store-card,.product-card,.service-card,.region-card,.package-card,.snaparc-package-card,.gamezone-game-card,.joker-showroom-product{
-  background:linear-gradient(160deg,#19151e 0%,#100e14 100%)!important;
-  border:1px solid rgba(211,188,231,.14)!important;border-radius:18px!important;
-  box-shadow:0 13px 30px #0007,inset 0 1px 0 #ffffff08!important;
+/* Product surfaces: matte black, subtle purple edge, artwork stays the focus. */
+.store-card,.product-card,.service-card,.region-card,.package-card,.snaparc-package-card,.gamezone-game-card,.joker-showroom-product,
+.joker-upcoming-card,.social-platform-card{
+  background:linear-gradient(155deg,#19151F 0%,#100E13 100%)!important;
+  border:1px solid rgba(165,107,255,.17)!important;border-radius:15px!important;
+  box-shadow:0 12px 27px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.035)!important;
   transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
 }
-.store-card:hover,.product-card:hover,.service-card:hover,.region-card:hover,.package-card:hover,.snaparc-package-card:hover,.gamezone-game-card:hover{
-  transform:translateY(-3px)!important;border-color:rgba(190,151,220,.42)!important;box-shadow:0 18px 34px #0009!important
+.store-card.front{border-color:rgba(165,107,255,.42)!important;box-shadow:0 16px 30px rgba(0,0,0,.66),0 0 17px rgba(113,55,200,.16),inset 0 1px 0 rgba(255,255,255,.1)!important}
+.product-card:hover,.service-card:hover,.region-card:hover,.package-card:hover,.snaparc-package-card:hover,.gamezone-game-card:hover,.joker-showroom-product:hover,.joker-upcoming-card:hover{
+  transform:translateY(-2px)!important;border-color:rgba(165,107,255,.42)!important;box-shadow:0 17px 34px rgba(0,0,0,.52)!important
 }
 .store-card img,.product-card img,.service-card img,.region-card img,.package-card img,.snaparc-package-card img,.gamezone-game-card img{object-fit:cover}
-.phone-stage,.social-stage{background:linear-gradient(145deg,#1c1424,#100e14)!important;border:1px solid var(--jp-line)!important}
-.phone-stage::before,.phone-stage::after,.social-stage::before,.social-stage::after{opacity:.45}
+.phone-stage,.social-stage{background:linear-gradient(145deg,#1B1424,#100E13)!important;border:1px solid rgba(165,107,255,.17)!important}
+.phone-stage::before,.phone-stage::after,.social-stage::before,.social-stage::after{opacity:.38!important}
 
-/* Detail pages and purchase controls: clearer hierarchy and consistent tap targets. */
-.plus-detail-hero,.snaparc-detail-wrap,.product-gallery,.product-gallery-main,.package-details,.package-details-content,.package-detail-group,.package-policies,.gta6-feature-card,.gta6-warranty,.snaparc-feature-group,.snaparc-selected-package{
-  border-color:var(--jp-line)!important;box-shadow:0 16px 36px #0005!important
+/* Prices and actions: purple means primary; red is reserved for emphasis and alerts. */
+.package-price,.price,.product-price,.game-option-price,.joker-price-group,.cart-total{font-variant-numeric:tabular-nums;font-weight:900!important}
+.package-price,.product-price,.game-option-price{color:#C5A4FF!important}
+.add-cart-button,.buy-button,.cart-add-row button,.cart-checkout,.joker-review-submit,.packages-back-button,.joker-reorder-btn,.account-actions button,.fc27-add-button{
+  min-height:43px!important;border-radius:11px!important;font-family:'Tajawal',sans-serif!important;font-weight:900!important;letter-spacing:0!important;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
 }
-.package-price,.price,.product-price{font-variant-numeric:tabular-nums;font-weight:900!important;letter-spacing:.1px}
-.add-cart-button,.buy-button,.cart-add-row button,.cart-checkout,.joker-review-submit,.packages-back-button,.joker-reorder-btn,.account-actions button{
-  min-height:44px;border-radius:12px!important;font-weight:900!important;letter-spacing:.05px;
-  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important
+.add-cart-button,.buy-button,.cart-checkout,.joker-review-submit,.fc27-add-button{
+  border:1px solid rgba(165,107,255,.52)!important;
+  background:linear-gradient(110deg,#55239C 0%,#7137C8 55%,#8548D9 100%)!important;
+  color:#fff!important;box-shadow:0 7px 18px rgba(83,35,156,.22),inset 0 1px 0 rgba(255,255,255,.13)!important;
 }
-.add-cart-button:active,.buy-button:active,.cart-checkout:active,.joker-review-submit:active{transform:scale(.985)!important}
+.add-cart-button:hover,.buy-button:hover,.cart-checkout:not(:disabled):hover,.joker-review-submit:hover,.fc27-add-button:hover{filter:brightness(1.1)!important;box-shadow:0 9px 22px rgba(113,55,200,.3)!important}
+.add-cart-button.is-added{background:linear-gradient(110deg,#1D4936,#286044)!important;border-color:#438A63!important;color:#E7FFF0!important;box-shadow:none!important}
+.add-cart-button:active,.buy-button:active,.cart-checkout:active,.joker-review-submit:active,.fc27-add-button:active{transform:scale(.985)!important}
+.packages-back-button,.account-actions button{background:#17131C!important;border:1px solid rgba(165,107,255,.22)!important;color:#EEE7F6!important}
+.jk-sc-warn,.danger,.jk-ap-error,.fc27-warning{border-color:var(--jp-red-line)!important}
+.jk-sc-warn,.danger{color:#FF7185!important}
 
-/* Navigation: crisp contrast without a heavy neon halo. */
-.joker-topbar{background:rgba(10,9,13,.94)!important;border-bottom:1px solid var(--jp-line)!important;backdrop-filter:blur(16px)!important;box-shadow:0 8px 26px #0004!important}
-.joker-bottom-nav{background:rgba(14,12,17,.96)!important;border-top:1px solid var(--jp-line)!important;box-shadow:0 -8px 26px #0005!important;backdrop-filter:blur(18px)!important}
-.nav-item{color:#98909f!important;transition:color .18s ease,background-color .18s ease!important}
-.nav-item.active{color:#e0c9f4!important}
-.nav-item svg{filter:none!important}
-.joker-side-menu{background:#100d14!important;border-left:1px solid var(--jp-line)!important;box-shadow:-18px 0 45px #0008!important}
-
-/* Forms, overlays and admin: legible layered panels, not one flat grey block. */
-.account-box,.cart-panel,.info-page,.modal-content,.joker-invoice-card,.admin-stat-card,.admin-section-tab,.admin-section-tabs{
-  background:linear-gradient(155deg,#19151e,#100e14)!important;border-color:var(--jp-line)!important;box-shadow:0 18px 48px #0007!important
+/* Red accents are deliberately sparse: sale labels, important states and warning cues. */
+.admin-badge,.nav-badge,.joker-count-status,.joker-order-state.danger,.account-status.error,.joker-coupon-message.error{
+  background:var(--jp-red)!important;color:#fff!important;border-color:rgba(255,255,255,.12)!important;
 }
-.account-field,.joker-auth-phone-input,.joker-coupon-entry input,.joker-review-text,input,textarea,select{
-  border-color:rgba(211,188,231,.19)!important;background:#0c0a10!important;color:#f7f4fa!important;border-radius:11px
-}
-.account-field::placeholder,input::placeholder,textarea::placeholder{color:#8b8292!important}
-
-/* Editorial / trust / review areas retain their own identity but share spacing. */
+.joker-coming-kicker,.joker-editorial-kicker,.joker-auth-kicker{color:#B78CFF!important;letter-spacing:1.25px!important}
 .joker-coming-soon,.joker-reviews,.joker-private-page,.joker-showroom-hero,.joker-showroom-content,.support-banner,.joker-game-banner{
-  border:1px solid var(--jp-line)!important;border-radius:20px!important;box-shadow:0 15px 36px #0005!important
+  border:1px solid rgba(165,107,255,.18)!important;border-radius:17px!important;box-shadow:0 14px 34px rgba(0,0,0,.4)!important;
 }
-.joker-coming-title,.joker-reviews-title,.joker-showroom-hero h1{text-shadow:0 3px 20px #0008!important}
-.joker-coming-kicker,.joker-editorial-kicker{letter-spacing:1.5px!important;color:var(--jp-accent)!important}
-footer{background:#09080c!important;border-top:1px solid var(--jp-line)!important;color:#918998!important}
-.footer-logo{letter-spacing:1.2px!important}
+.joker-coming-title,.joker-reviews-title,.joker-showroom-hero h1{color:#fff!important;text-shadow:0 3px 18px #000!important}
+.joker-why-us{border-color:rgba(165,107,255,.16)!important}
+.joker-why-star{filter:drop-shadow(0 0 8px rgba(165,107,255,.2))!important}
+.joker-why-rocket{filter:drop-shadow(0 0 7px rgba(214,41,69,.22))!important}
 
+/* Navigation: restrained black glass, selected state in purple, notification in red. */
+.joker-bottom-nav{
+  background:rgba(12,10,15,.96)!important;border:1px solid rgba(165,107,255,.24)!important;
+  box-shadow:0 13px 34px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.nav-item{color:#A69EAE!important;transition:color .18s ease,background-color .18s ease!important}
+.nav-item.active{color:#C7A6FF!important}
+.nav-item.active svg{filter:drop-shadow(0 0 5px rgba(165,107,255,.3))!important}
+.joker-side-menu{background:#0E0C12!important;border-left:1px solid rgba(165,107,255,.2)!important;box-shadow:-18px 0 45px rgba(0,0,0,.75)!important}
+
+/* Cart, account, detail modals and admin panels share one surface system. */
+.account-box,.cart-panel,.info-page,.info-panel,.modal-content,.joker-invoice-card,.admin-stat-card,.admin-section-tab,.admin-section-tabs,
+.jk-ap-modal-card,.jk-ap-order-card,.jk-sc-card,.fc27-details-wrap{
+  background:linear-gradient(155deg,#19151F 0%,#100E13 100%)!important;
+  border-color:rgba(165,107,255,.2)!important;box-shadow:0 18px 46px rgba(0,0,0,.62)!important;
+}
+.account-box h2{color:#D2B8FF!important}
+.account-field,.joker-auth-phone-input,.joker-coupon-entry input,.joker-review-text,input,textarea,select{
+  border-color:rgba(165,107,255,.2)!important;background:#0B0A0E!important;color:#F6F3FA!important;border-radius:10px!important;
+}
+.account-field::placeholder,input::placeholder,textarea::placeholder{color:#827A8A!important}
+.admin-stat-card:after{background:linear-gradient(90deg,transparent,var(--jp-purple),var(--jp-red),transparent)!important;opacity:.78!important}
+.admin-stat-card span{color:#C8B6DC!important}
+footer{background:#08080B!important;border-top:1px solid rgba(165,107,255,.18)!important;color:#938B9A!important}
+.footer-logo{letter-spacing:1.15px!important}
+
+/* Keep the existing responsive structure; only tune spacing and readability. */
 @media(max-width:760px){
-  main{padding:10px 13px 64px!important}
-  .hero-banner{min-height:unset!important;padding:23px 17px!important;margin:10px auto 25px!important;border-radius:19px!important}
-  .hero-content{flex-direction:column!important;gap:8px!important}
+  main{padding:10px 13px 70px!important}
+  .hero-banner{min-height:unset!important;padding:22px 16px!important;margin:10px auto 25px!important;border-radius:17px!important}
+  .hero-content{flex-direction:column!important;gap:7px!important}
   .hero-message{max-width:100%!important}
   .hero-phone-scene{width:100%!important;height:250px!important;margin:0!important;transform:scale(.92)!important}
   .hero-phone{width:132px!important;height:260px!important}
   .hero-floating-app{width:43px!important;height:43px!important;border-radius:13px!important}
-  .sections{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
-  .section-card{padding:9px!important;border-radius:13px!important}
-  .section-heading{margin:26px 0 13px!important;padding-bottom:9px}
+  .section-heading{margin:27px 0 13px!important;padding-bottom:9px!important}
+  .section-card{padding:9px!important;border-radius:12px!important}
 }
 @media(max-width:380px){
   main{padding-left:10px!important;padding-right:10px!important}
-  .sections{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
   .section-card{padding:7px!important}
-  .joker-image-category{border-radius:8px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
