@@ -6438,126 +6438,118 @@ button,a,.nav-item{touch-action:manipulation}
 })();
 </script>
 
-<style id="joker-plus-minimal-premium-redesign">
-/* JOKER PLUS — Minimal Premium visual system. Presentation-only overrides; no application logic changed. */
+<style id="joker-plus-premium-refinement">
+/* JOKER PLUS — refined visual layer. Existing markup, data and application logic remain untouched. */
 :root{
-  --bg:#0b0c0f!important;--purple:#7054a3!important;--purple-light:#b9a8d6!important;
-  --white:#f4f4f5!important;--muted:#a1a1aa!important;--border:#292a31!important;
-  --jk-surface:#111216;--jk-surface-2:#17181e;--jk-line:#292a31;--jk-accent:#a58acb;
+  --bg:#09080c!important;--purple:#4b246d!important;--purple-light:#c0a0df!important;
+  --white:#f7f4fa!important;--muted:#aaa3b3!important;--border:#33233f!important;
+  --jp-ink:#09080c;--jp-panel:#121016;--jp-panel-raised:#19141f;
+  --jp-line:rgba(218,195,239,.13);--jp-accent:#b58bd9;--jp-accent-soft:rgba(181,139,217,.12);
 }
-html{background:#0b0c0f!important;scroll-behavior:smooth}
-body{background:#0b0c0f!important;color:#f4f4f5!important;font-family:'Tajawal',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:0!important}
-body::before,body::after{display:none!important}
-button,input,textarea,select{font:inherit}
-button{ -webkit-tap-highlight-color:transparent }
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a58acb!important;outline-offset:3px!important}
-header{padding:26px 18px 12px!important}
-.header-brand-row{gap:12px!important}
-.header-emblem{filter:none!important;animation:none!important}
-.header-brand-name{font-weight:800!important;letter-spacing:.2px!important;text-shadow:none!important}
-.header-brand-name span{color:#b9a8d6!important}
-main{max-width:1160px!important;padding:12px 22px 64px!important}
-.section-heading{margin:26px 0 16px!important;gap:12px}
-.section-heading h2{font-size:clamp(18px,2vw,22px)!important;font-weight:800!important;letter-spacing:-.25px}
-.section-heading span{font-size:10px!important;letter-spacing:1.5px;color:#85858f!important}
-/* Hero: remove the ornamental 3D/gradient treatment and keep the brand message clear. */
-.hero-banner{max-width:1110px!important;min-height:310px!important;margin:14px auto 28px!important;padding:30px 26px!important;border:1px solid #2a2b32!important;border-radius:18px!important;background:#111216!important;box-shadow:none!important}
-.hero-banner::before,.hero-banner::after{display:none!important}
-.hero-content{gap:22px!important}
-.hero-message{max-width:390px!important}
-.hero-slogan{color:#f4f4f5!important;font-size:clamp(21px,3.5vw,30px)!important;font-weight:800!important;text-shadow:none!important;line-height:1.65!important}
-.hero-line{width:42px!important;height:2px!important;margin-top:16px!important;background:#a58acb!important;box-shadow:none!important}
-.hero-phone-scene{height:320px!important;perspective:none!important}
-.hero-phone-scene::before,.hero-phone-scene::after{display:none!important}
-.hero-phone{animation:none!important;transform:none!important;box-shadow:0 16px 36px #0008!important}
-.hero-phone-screen{background:#111216!important}
-.hero-phone-logo svg{animation:none!important;filter:none!important}
-.hero-floating-app{box-shadow:0 8px 18px #0008!important}
-.hero-floating-app::after{display:none!important}
-/* Main category and product surfaces */
-.sections{gap:14px!important}
-.section-card,.store-card,.region-card,.package-card,.snaparc-package-card,.gamezone-game-card,
-.gta6-intro-card,.joker-upcoming-card,.joker-banner-card,.joker-showroom-product,
-.product-card,.service-card,.info-panel,.admin-stat-card{
-  background:#111216!important;border:1px solid #292a31!important;border-radius:16px!important;
-  box-shadow:none!important;transition:border-color .18s ease,background-color .18s ease!important;
+html{background:var(--jp-ink)!important;scroll-padding-top:88px}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(79,35,111,.22),transparent 44%),var(--jp-ink)!important;color:var(--white)!important;font-family:'Tajawal',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:0!important}
+button,input,textarea,select{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+:where(button,a,input,textarea,select):focus-visible{outline:2px solid var(--jp-accent)!important;outline-offset:3px!important}
+
+/* Brand header: quiet, deliberate hierarchy rather than a generic app bar. */
+.header-brand-row{gap:13px!important}
+.header-brand-name{font-weight:900!important;letter-spacing:.35px!important;text-shadow:0 2px 18px #0009!important}
+.header-brand-name span{color:var(--jp-accent)!important}
+.header-emblem{filter:drop-shadow(0 5px 14px #0009)!important}
+main{max-width:1180px!important;padding:14px 22px 72px!important}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 17px!important;padding-bottom:11px;border-bottom:1px solid var(--jp-line)}
+.section-heading h2{font-size:clamp(19px,2.2vw,24px)!important;font-weight:900!important;letter-spacing:-.35px;line-height:1.35}
+.section-heading span{font-size:10px!important;letter-spacing:1.6px;color:#9a8ca7!important}
+
+/* Hero: keep a distinctive Joker atmosphere, but remove the excessive glow. */
+.hero-banner{position:relative;max-width:1110px!important;min-height:340px!important;margin:16px auto 34px!important;padding:34px clamp(20px,4vw,48px)!important;overflow:hidden;border:1px solid rgba(190,151,220,.22)!important;border-radius:23px!important;background:linear-gradient(112deg,#15101b 0%,#100d15 54%,#1d1127 100%)!important;box-shadow:0 22px 55px #0008,inset 0 1px 0 #ffffff0a!important}
+.hero-banner::before{opacity:.32!important}
+.hero-banner::after{opacity:.18!important}
+.hero-content{gap:clamp(18px,4vw,46px)!important}
+.hero-message{max-width:440px!important}
+.hero-slogan{color:#fbf8ff!important;font-size:clamp(23px,3.2vw,34px)!important;font-weight:900!important;line-height:1.55!important;text-shadow:0 3px 20px #0009!important}
+.hero-line{width:48px!important;height:2px!important;margin-top:18px!important;background:linear-gradient(90deg,var(--jp-accent),transparent)!important;box-shadow:none!important}
+.hero-phone-scene{filter:drop-shadow(0 18px 25px #0008)}
+.hero-phone{box-shadow:0 22px 44px #000a!important}
+.hero-floating-app{box-shadow:0 9px 22px #0009!important}
+
+/* Preserve the original six-category layout: three columns, including on iPhone. */
+.sections{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(6px,1.6vw,14px)!important;align-items:start!important}
+.joker-image-category{border:1px solid rgba(218,195,239,.12)!important;border-radius:clamp(9px,2vw,17px)!important;box-shadow:0 10px 26px #0009!important;transition:transform .2s ease,border-color .2s ease,filter .2s ease!important}
+.joker-image-category:active{transform:scale(.98)!important}
+.section-card{background:linear-gradient(155deg,#19131f,#100e14)!important;border:1px solid rgba(190,151,220,.15)!important;border-radius:17px!important;box-shadow:0 12px 28px #0006,inset 0 1px 0 #ffffff08!important;overflow:hidden}
+.section-card h3,.section-card h4{font-weight:900!important;letter-spacing:-.15px}
+.section-card:hover{border-color:rgba(190,151,220,.38)!important;transform:translateY(-2px)}
+
+/* Store/product cards: separate surfaces and keep product artwork as the focus. */
+.store-card,.product-card,.service-card,.region-card,.package-card,.snaparc-package-card,.gamezone-game-card,.joker-showroom-product{
+  background:linear-gradient(160deg,#19151e 0%,#100e14 100%)!important;
+  border:1px solid rgba(211,188,231,.14)!important;border-radius:18px!important;
+  box-shadow:0 13px 30px #0007,inset 0 1px 0 #ffffff08!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
 }
-.section-card{padding:12px!important}
-.section-card:hover,.store-card:hover,.region-card:hover,.package-card:hover,.snaparc-package-card:hover,.gamezone-game-card:hover{
-  transform:none!important;border-color:#65547e!important;background:#15151b!important
+.store-card:hover,.product-card:hover,.service-card:hover,.region-card:hover,.package-card:hover,.snaparc-package-card:hover,.gamezone-game-card:hover{
+  transform:translateY(-3px)!important;border-color:rgba(190,151,220,.42)!important;box-shadow:0 18px 34px #0009!important
 }
-.section-card h3,.section-card h4,.store-card h3,.package-card h3{font-weight:800!important}
-.phone-stage,.social-stage{background:#14151a!important}
-.phone-stage::before,.phone-stage::after,.social-stage::before,.social-stage::after{display:none!important}
-.phone,.social-platform-card{animation:none!important}
-.phone{transform:none!important;box-shadow:0 12px 24px #0008!important}
-.social-platform-card{box-shadow:0 12px 24px #0008!important}
-/* Product detail pages */
-.plus-detail-hero,.snaparc-detail-wrap,.product-gallery,.product-gallery-main,
-.package-details,.package-details-content,.package-detail-group,.package-policies,
-.gta6-feature-card,.gta6-warranty,.snaparc-feature-group,.snaparc-selected-package{
-  box-shadow:none!important
+.store-card img,.product-card img,.service-card img,.region-card img,.package-card img,.snaparc-package-card img,.gamezone-game-card img{object-fit:cover}
+.phone-stage,.social-stage{background:linear-gradient(145deg,#1c1424,#100e14)!important;border:1px solid var(--jp-line)!important}
+.phone-stage::before,.phone-stage::after,.social-stage::before,.social-stage::after{opacity:.45}
+
+/* Detail pages and purchase controls: clearer hierarchy and consistent tap targets. */
+.plus-detail-hero,.snaparc-detail-wrap,.product-gallery,.product-gallery-main,.package-details,.package-details-content,.package-detail-group,.package-policies,.gta6-feature-card,.gta6-warranty,.snaparc-feature-group,.snaparc-selected-package{
+  border-color:var(--jp-line)!important;box-shadow:0 16px 36px #0005!important
 }
-.package-card,.snaparc-package-card,.gamezone-game-card{overflow:hidden!important}
-.package-price,.price,.product-price{font-variant-numeric:tabular-nums}
-.add-cart-button,.buy-button,.cart-add-row button,.cart-checkout,.joker-review-submit,
-.packages-back-button,.joker-reorder-btn,.account-actions button{
-  border-radius:11px!important;box-shadow:none!important;font-weight:800!important;transition:background-color .18s ease,border-color .18s ease,transform .18s ease!important
+.package-price,.price,.product-price{font-variant-numeric:tabular-nums;font-weight:900!important;letter-spacing:.1px}
+.add-cart-button,.buy-button,.cart-add-row button,.cart-checkout,.joker-review-submit,.packages-back-button,.joker-reorder-btn,.account-actions button{
+  min-height:44px;border-radius:12px!important;font-weight:900!important;letter-spacing:.05px;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important
 }
 .add-cart-button:active,.buy-button:active,.cart-checkout:active,.joker-review-submit:active{transform:scale(.985)!important}
-/* Navigation and controls */
-.joker-topbar,.joker-bottom-nav,.joker-side-menu,.joker-topbar-brand{
-  box-shadow:none!important
-}
-.joker-topbar{background:rgba(11,12,15,.96)!important;border-bottom:1px solid #292a31!important;backdrop-filter:blur(14px)!important}
-.joker-bottom-nav{background:rgba(15,16,20,.97)!important;border-top:1px solid #292a31!important;box-shadow:0 -8px 24px #0003!important;backdrop-filter:blur(16px)!important}
-.nav-item{color:#92929d!important;transition:color .18s ease,background-color .18s ease!important}
-.nav-item.active{color:#d9c9ef!important}
+
+/* Navigation: crisp contrast without a heavy neon halo. */
+.joker-topbar{background:rgba(10,9,13,.94)!important;border-bottom:1px solid var(--jp-line)!important;backdrop-filter:blur(16px)!important;box-shadow:0 8px 26px #0004!important}
+.joker-bottom-nav{background:rgba(14,12,17,.96)!important;border-top:1px solid var(--jp-line)!important;box-shadow:0 -8px 26px #0005!important;backdrop-filter:blur(18px)!important}
+.nav-item{color:#98909f!important;transition:color .18s ease,background-color .18s ease!important}
+.nav-item.active{color:#e0c9f4!important}
 .nav-item svg{filter:none!important}
-.joker-side-menu{background:#101116!important;border-left:1px solid #292a31!important}
-.joker-side-menu-list button,.joker-top-icon,.joker-menu-toggle{box-shadow:none!important}
-/* Forms, dialogs and admin */
-.account-box,.cart-panel,.info-page,.admin-dashboard-head,.admin-section-tab,
-.admin-stat-card,.admin-section-tabs,.modal-content,.joker-invoice-card{
-  background:#111216!important;border-color:#292a31!important;box-shadow:0 20px 60px #0008!important
+.joker-side-menu{background:#100d14!important;border-left:1px solid var(--jp-line)!important;box-shadow:-18px 0 45px #0008!important}
+
+/* Forms, overlays and admin: legible layered panels, not one flat grey block. */
+.account-box,.cart-panel,.info-page,.modal-content,.joker-invoice-card,.admin-stat-card,.admin-section-tab,.admin-section-tabs{
+  background:linear-gradient(155deg,#19151e,#100e14)!important;border-color:var(--jp-line)!important;box-shadow:0 18px 48px #0007!important
 }
-.account-field,.joker-auth-phone-input,.joker-coupon-entry input,.joker-review-text,
-input,textarea,select{border-color:#34353d!important;background:#0d0e12!important;color:#f4f4f5!important}
-.account-field::placeholder,input::placeholder,textarea::placeholder{color:#777782!important}
-.joker-coupon-message{box-shadow:none!important}
-.joker-review-list,.joker-review-form{background:transparent!important}
-/* Content sections: remove glow, excessive gradients and ornamental decoration. */
-.joker-coming-soon,.joker-reviews,.joker-private-page,.joker-showroom-hero,
-.joker-showroom-content,.support-banner,.joker-game-banner{
-  background:#111216!important;border:1px solid #292a31!important;border-radius:18px!important;box-shadow:none!important
+.account-field,.joker-auth-phone-input,.joker-coupon-entry input,.joker-review-text,input,textarea,select{
+  border-color:rgba(211,188,231,.19)!important;background:#0c0a10!important;color:#f7f4fa!important;border-radius:11px
 }
-.joker-coming-soon::before,.joker-coming-soon::after,.joker-reviews::before,.joker-reviews::after,
-.joker-showroom-hero::before,.joker-showroom-hero::after{display:none!important}
-.joker-coming-title,.joker-reviews-title,.joker-showroom-hero h1{text-shadow:none!important}
-.joker-coming-kicker,.joker-editorial-kicker{letter-spacing:1.8px!important;color:#a58acb!important}
-footer{background:#0b0c0f!important;border-top:1px solid #292a31!important;color:#85858f!important}
-.footer-logo{letter-spacing:1.5px!important;text-shadow:none!important}
-/* Eliminate perpetual decorative movement; retain functional transitions. */
-.hero-emblem,.header-emblem,.hero-phone,.hero-phone-scene,
-.social-platform-card,.social-floating,.social-mini-heart,.social-spark,.joker-ambient{animation:none!important}
+.account-field::placeholder,input::placeholder,textarea::placeholder{color:#8b8292!important}
+
+/* Editorial / trust / review areas retain their own identity but share spacing. */
+.joker-coming-soon,.joker-reviews,.joker-private-page,.joker-showroom-hero,.joker-showroom-content,.support-banner,.joker-game-banner{
+  border:1px solid var(--jp-line)!important;border-radius:20px!important;box-shadow:0 15px 36px #0005!important
+}
+.joker-coming-title,.joker-reviews-title,.joker-showroom-hero h1{text-shadow:0 3px 20px #0008!important}
+.joker-coming-kicker,.joker-editorial-kicker{letter-spacing:1.5px!important;color:var(--jp-accent)!important}
+footer{background:#09080c!important;border-top:1px solid var(--jp-line)!important;color:#918998!important}
+.footer-logo{letter-spacing:1.2px!important}
+
 @media(max-width:760px){
-  main{padding:8px 14px 52px!important}
-  .hero-banner{min-height:unset!important;padding:24px 16px!important;margin:10px auto 22px!important}
+  main{padding:10px 13px 64px!important}
+  .hero-banner{min-height:unset!important;padding:23px 17px!important;margin:10px auto 25px!important;border-radius:19px!important}
   .hero-content{flex-direction:column!important;gap:8px!important}
   .hero-message{max-width:100%!important}
-  .hero-phone-scene{width:100%!important;height:260px!important;transform:scale(.88)!important;margin:-8px 0!important}
+  .hero-phone-scene{width:100%!important;height:250px!important;margin:0!important;transform:scale(.92)!important}
   .hero-phone{width:132px!important;height:260px!important}
-  .hero-floating-app{width:43px!important;height:43px!important;border-radius:12px!important}
-  .sections{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-  .section-card{padding:9px!important;border-radius:14px!important}
-  .phone-stage,.social-stage{height:220px!important}
-  .section-heading{margin:22px 0 13px!important}
+  .hero-floating-app{width:43px!important;height:43px!important;border-radius:13px!important}
+  .sections{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  .section-card{padding:9px!important;border-radius:13px!important}
+  .section-heading{margin:26px 0 13px!important;padding-bottom:9px}
 }
 @media(max-width:380px){
-  main{padding-left:11px!important;padding-right:11px!important}
-  .sections{gap:8px!important}
-  .section-card{padding:8px!important}
+  main{padding-left:10px!important;padding-right:10px!important}
+  .sections{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+  .section-card{padding:7px!important}
+  .joker-image-category{border-radius:8px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
 </style>
