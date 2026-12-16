@@ -2544,7 +2544,7 @@ if(!cartItems.length) return;
 if(!requireLoginToOrder()) return;
 const orderItems = cartItems.map(item => ({title:item.title,quantity:Number(item.quantity || 0),price:item.price || ""}));
 const subtotal = Number(currentCartSubtotal().toFixed(2));
-const orderNumber = (function(){var map=[["Ag",/فضي|silver/i],["Au",/ذهبي|gold/i],["C",/بلاتين|platinum/i]],pre="";cartItems.some(function(it){var t=String(it.title||"");for(var k=0;k<map.length;k++)if(map[k][1].test(t)){pre=map[k][0];return true}return false});var ts=Date.now().toString();return pre?pre+ts.slice(-12):"JP-"+ts})();
+const orderNumber = (function(){var isIpad=cartItems.some(function(it){return /آيباد|ايباد|ipad/i.test(String(it.title||""))});if(isIpad){var letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ",digits="";var bytes=new Uint8Array(10);if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(bytes);else for(var z=0;z<10;z++)bytes[z]=Math.floor(Math.random()*256);for(var j=0;j<8;j++)digits+=(bytes[j]%10);return letters[bytes[8]%26]+digits+letters[bytes[9]%26]}var map=[["Ag",/فضي|silver/i],["Au",/ذهبي|gold/i],["C",/بلاتين|platinum/i]],pre="";cartItems.some(function(it){var t=String(it.title||"");for(var k=0;k<map.length;k++)if(map[k][1].test(t)){pre=map[k][0];return true}return false});var ts=Date.now().toString();return pre?pre+ts.slice(-12):"JP-"+ts})();
 const checkoutNode=document.getElementById("cartCheckout");
 if(checkoutNode) {checkoutNode.disabled=true;checkoutNode.textContent="جارٍ تجهيز الطلب...";}
 try {
@@ -6399,7 +6399,7 @@ h1,h2,h3{text-shadow:none!important;letter-spacing:0}
 </style>
 <script id="joker-ipad-apps-admin">
 (function(){
-var T='app_plus_codes',N='عام',rows=[],ST={available:'متوفر',sold:'تم التسليم',damaged:'معطل'};
+var T='ipad_plus_codes',rows=[],ST={available:'متوفر',sold:'تم التسليم',damaged:'معطل'};
 function $(i){return document.getElementById(i)}
 function ok(){return typeof isAdminUser!=='undefined'&&isAdminUser===true}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
@@ -6408,7 +6408,7 @@ function db(){return supabaseClient.from(T)}
 function btn(a,t,id){return '<button type="button" class="joker-orders-refresh" data-a="'+a+'"'+(id?' data-id="'+esc(id)+'"':'')+'>'+t+'</button>'}
 async function load(){
  if(!ok())return;
- var c=await Promise.all(Object.keys(ST).map(function(k){return db().select('id',{count:'exact',head:true}).eq('app_name',N).eq('status',k)}));
+ var c=await Promise.all(Object.keys(ST).map(function(k){return db().select('id',{count:'exact',head:true}).eq('status',k)}));
  var failed=c.some(function(x){return x.error});
  var available=failed?0:(c[0].count||0),sold=failed?0:(c[1].count||0),damaged=failed?0:(c[2].count||0);
  var total=available+sold+damaged;
@@ -6421,7 +6421,7 @@ async function load(){
  low.className='account-status jk-ipad-low'+(!failed&&available<5?' is-low':'');
  low.textContent=failed?'تعذر قراءة أرقام المخزون. حدّث الصفحة أو تحقق من صلاحيات قاعدة البيانات.':(available<5?'⚠️ تنبيه مخزون منخفض: المتبقي '+available+' أكواد فقط. يلزم إضافة أكواد جديدة.':'المخزون جيد — يتوفر '+available+' كود للتسليم.');
 
- var q=db().select('id,code,status,order_number').eq('app_name',N).order('created_at',{ascending:false}).limit(1000),f=$('jkIpFilter').value,s=$('jkIpSearch').value.replace(/[%,()*\\]/g,'').trim();
+ var q=db().select('id,code,status,order_number').order('created_at',{ascending:false}).limit(1000),f=$('jkIpFilter').value,s=$('jkIpSearch').value.replace(/[%,()*\\]/g,'').trim();
  if(f!=='all')q=q.eq('status',f);
  if(s)q=q.or('code.ilike.%'+s+'%,order_number.ilike.%'+s+'%');
  var r=await q;if(r.error){msg('تعذر التحميل: '+r.error.message);return}
@@ -6434,13 +6434,13 @@ async function add(){
  var n=0;
  try{
   for(var i=0;i<codes.length;i+=200){
-   var r=await db().upsert(codes.slice(i,i+200).map(function(x){return {code:x,app_name:N,status:'available'}}),{onConflict:'code',ignoreDuplicates:true}).select('id');
+   var r=await db().upsert(codes.slice(i,i+200).map(function(x){return {code:x,status:'available'}}),{onConflict:'code',ignoreDuplicates:true}).select('id');
    if(r.error)throw r.error;
    n+=(r.data||[]).length;
   }
   $('jkIpText').value='';
   if($('jkIpFile'))$('jkIpFile').value='';
-  msg('تمت إضافة '+n+' كود إلى المخزون العام، والمكرر '+(codes.length-n)+'.');
+  msg('تمت إضافة '+n+' كود إلى مخزون الآيباد، والمكرر '+(codes.length-n)+'.');
   await load();
  }catch(e){msg('ما انضافت الأكواد: '+(e.message||e))}
 }
@@ -6452,7 +6452,7 @@ async function act(a,ids){
  else if(a==='on')q=db().update({status:'available'}).in('id',ids).eq('status','damaged');
  else if(a==='revoke')q=db().update({status:'available',order_number:null,assigned_at:null}).in('id',ids).eq('status','sold');
  else q=db().delete().in('id',ids).neq('status','sold');
- var r=await q.eq('app_name',N).select('id');
+ var r=await q.select('id');
  msg(r.error?'تعذر التنفيذ: '+r.error.message:'تم على '+(r.data||[]).length+' كود.');load();
 }
 async function deliver(){
@@ -6461,9 +6461,9 @@ async function deliver(){
  try{
   var l=await supabaseClient.rpc('admin_list_orders');if(l.error)throw l.error;
   if(!(l.data||[]).some(function(x){return String(x.order_number)===o}))throw new Error('ما لقيت الطلب.');
-  var had=await db().select('code').eq('app_name',N).eq('order_number',o);if(had.error)throw had.error;
+  var had=await db().select('code').eq('order_number',o);if(had.error)throw had.error;
   if(had.data.length&&!confirm('الطلب استلم كود قبل. تسلم كود ثاني؟'))return;
-  var n=await db().select('id,code').eq('app_name',N).eq('status','available').order('created_at',{ascending:true}).limit(1);if(n.error)throw n.error;
+  var n=await db().select('id,code').eq('status','available').order('created_at',{ascending:true}).limit(1);if(n.error)throw n.error;
   if(!n.data.length)throw new Error('المخزون خالص.');
   if(!confirm('تسليم كود آيباد للطلب #'+o+'؟'))return;
   var u=await db().update({status:'sold',order_number:o,assigned_at:new Date().toISOString()}).eq('id',n.data[0].id).eq('status','available').select('id');
@@ -6493,8 +6493,8 @@ function init(){
  var tabs=document.querySelector('.admin-section-tabs');if(!tabs||$('jkIpTab'))return;
  var tab=document.createElement('button');tab.type='button';tab.id='jkIpTab';tab.className='admin-section-tab';tab.setAttribute('role','tab');tab.textContent='أكواد بلس للآيباد';tabs.appendChild(tab);
  var s=document.createElement('div');s.id='jkIpSection';s.hidden=true;s.setAttribute('role','tabpanel');
- s.innerHTML='<div class="joker-orders-heading"><h1>أكواد تطبيقات بلس للآيباد</h1>'+btn('reload','تحديث المخزون')+'</div><p class="jk-ipad-intro">كل أكواد الآيباد تُحفظ تلقائياً ضمن الفئة العامة، ولا توجد لها فئات فضية أو ذهبية أو بلاتينيوم.</p><div class="admin-stats-grid jk-ipad-stats" id="jkIpStats"></div><p class="account-status jk-ipad-low" id="jkIpLow" role="status" aria-live="polite"></p>'
- +'<div class="joker-coupon-admin-form jk-ipad-form"><div class="jk-ipad-form-head"><strong>إضافة أكواد جديدة</strong><small>سيتم تصنيف جميع الأكواد تلقائياً: عام</small></div><label for="jkIpText">الأكواد — كود واحد في كل سطر</label><textarea id="jkIpText" class="account-field" rows="5" dir="ltr" placeholder="CODE-1&#10;CODE-2&#10;CODE-3"></textarea><label for="jkIpFile">استيراد ملف TXT / CSV</label><input type="file" id="jkIpFile" class="account-field" accept=".txt,.csv,text/plain,text/csv"><div class="jk-ipad-form-actions">'+btn('add','＋ إضافة إلى المخزون العام')+'</div></div>'
+ s.innerHTML='<div class="joker-orders-heading"><h1>أكواد تطبيقات بلس للآيباد</h1>'+btn('reload','تحديث المخزون')+'</div><div class="admin-stats-grid jk-ipad-stats" id="jkIpStats"></div><p class="account-status jk-ipad-low" id="jkIpLow" role="status" aria-live="polite"></p>'
+ +'<div class="joker-coupon-admin-form jk-ipad-form"><div class="jk-ipad-form-head"><strong>إضافة أكواد جديدة</strong><small>سيتم تصنيف جميع الأكواد تلقائياً: عام</small></div><label for="jkIpText">الأكواد — كود واحد في كل سطر</label><textarea id="jkIpText" class="account-field" rows="5" dir="ltr" placeholder="CODE-1&#10;CODE-2&#10;CODE-3"></textarea><label for="jkIpFile">استيراد ملف TXT / CSV</label><input type="file" id="jkIpFile" class="account-field" accept=".txt,.csv,text/plain,text/csv"><div class="jk-ipad-form-actions">'+btn('add','＋ إضافة إلى مخزون الآيباد')+'</div></div>'
  +'<div class="joker-coupon-admin-form"><label for="jkIpOrder">تسليم كود لطلب</label><input id="jkIpOrder" class="account-field" placeholder="رقم الطلب"><button type="button" class="joker-coupon-save" id="jkIpSend" data-a="send">تسليم</button></div><p class="account-status" id="jkIpMsg" role="status"></p>'
  +'<input id="jkIpSearch" class="account-field" type="search" placeholder="بحث بالكود أو رقم الطلب" aria-label="بحث"><select id="jkIpFilter" class="account-field" aria-label="الحالة"><option value="all">كل الأكواد</option><option value="available">متوفر</option><option value="sold">تم التسليم</option><option value="damaged">معطل</option></select>'
  +'<p>'+btn('all','تحديد الكل')+btn('bulk-off','تعطيل المحدد')+btn('bulk-on','تفعيل المحدد')+btn('bulk-del','حذف المحدد')+btn('copyall','نسخ المتوفر')+btn('csv','تصدير CSV')+'</p><div id="jkIpList"></div>';
