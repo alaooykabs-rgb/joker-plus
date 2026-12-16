@@ -6376,6 +6376,79 @@ html body .footer-share-btn{background:transparent;border:1px solid var(--jp-lin
 
 @media (prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="joker-dark-refine">
+:root{--bg:#060508;--white:#ece8ef;--muted:#958e9e;--border:#211c27;--jk-surface:#0e0c12;--joker-glass:#0e0c12;--joker-glass-line:#26202d;--joker-glow:transparent}
+html,body{background:#060508!important;background-image:none!important}
+#storePage,#packagesPage,.info-page{background-color:#060508}
+.info-panel,.admin-stat-card,.joker-upcoming-card,.joker-coupon-box,.joker-product-admin-form,.joker-coupon-admin-form,.joker-side-menu,.snaparc-package-card,.why-us,.joker-reviews{background:#0e0c12!important;border-color:#26202d!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.info-panel,.admin-stat-card,.joker-upcoming-card,.snaparc-package-card{border-radius:14px!important}
+.joker-topbar{background:#08070a!important;border-bottom:1px solid #211c27!important;box-shadow:none!important}
+h1,h2,h3{text-shadow:none!important;letter-spacing:0}
+.joker-editorial-kicker{display:none!important}
+.account-field{background:#09080c!important;border-color:#2b2532!important}
+.joker-coupon-save{background:#a6192e!important;border-color:#a6192e!important;box-shadow:none!important}
+.joker-premium-banner,.joker-why-us-art{box-shadow:none!important;filter:brightness(.88)}
+.info-panel:active,.snaparc-package-card:active{transform:scale(.985)}
+:focus-visible{outline:2px solid #a77ad0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.jk-ipad-row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #26202d}
+.jk-ipad-row img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.jk-ipad-row div{flex:1;min-width:0}.jk-ipad-row small{display:block;color:#958e9e}
+.jk-ipad-row button{min-height:44px}
+</style>
+<script id="joker-ipad-apps-admin">
+(function(){
+var KEY='apps_ipad',items=[];
+function $(i){return document.getElementById(i)}
+function ok(){return typeof isAdminUser!=='undefined'&&isAdminUser===true}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function msg(t){$('jkIpMsg').textContent=t}
+function reset(){$('jkIpForm').reset();$('jkIpId').value=''}
+async function load(){
+ if(!ok())return;
+ var r=await supabaseClient.from('store_items').select('id,title,price,description,image_url,active').eq('section_key',KEY).order('sort_order',{ascending:true});
+ if(r.error){msg('تعذر تحميل القائمة: '+r.error.message);return}
+ items=r.data||[];
+ $('jkIpList').innerHTML=items.length?items.map(function(a,i){return '<div class="jk-ipad-row">'+(a.image_url?'<img alt="" src="'+esc(a.image_url)+'">':'')+'<div><strong>'+esc(a.title)+'</strong><small>'+esc(a.price)+' د.ك'+(a.active?'':' · مخفي')+'</small></div><button type="button" class="joker-orders-refresh" data-e="'+i+'">تعديل</button><button type="button" class="joker-orders-refresh" data-d="'+i+'">حذف</button></div>'}).join(''):'<p class="account-hint">القائمة فاضية. ضيف أول تطبيق من النموذج فوق.</p>';
+}
+async function save(ev){
+ ev.preventDefault();if(!ok())return;
+ var id=$('jkIpId').value,title=$('jkIpTitle').value.trim(),price=Number($('jkIpPrice').value);
+ if(!title||!(price>=0)){msg('تأكد من الاسم والسعر.');return}
+ var p={title:title,price:price.toFixed(3),description:$('jkIpDesc').value.trim(),image_url:$('jkIpImg').value.trim()||null,active:$('jkIpActive').checked,section_key:KEY};
+ if(!id)p.sort_order=Date.now();
+ $('jkIpSave').disabled=true;
+ var t=supabaseClient.from('store_items'),r=await(id?t.update(p).eq('id',id):t.insert(p));
+ $('jkIpSave').disabled=false;
+ if(r.error){msg('ما انحفظ: '+r.error.message);return}
+ reset();msg('تم الحفظ.');load();
+}
+async function click(ev){
+ var b=ev.target.closest('button');if(!b||!ok())return;
+ if(b.dataset.e!=null){var a=items[b.dataset.e];$('jkIpId').value=a.id;$('jkIpTitle').value=a.title;$('jkIpPrice').value=a.price;$('jkIpDesc').value=a.description||'';$('jkIpImg').value=a.image_url||'';$('jkIpActive').checked=a.active;$('jkIpTitle').focus()}
+ if(b.dataset.d!=null){if(!confirm('حذف هذا التطبيق؟'))return;var r=await supabaseClient.from('store_items').delete().eq('id',items[b.dataset.d].id);if(r.error){msg('ما انحذف: '+r.error.message);return}reset();load()}
+}
+function show(){
+ if(!ok())return;
+ document.querySelectorAll('#adminPage [role="tabpanel"]').forEach(function(e){e.hidden=e.id!=='jkIpSection'});
+ document.querySelectorAll('.admin-section-tab').forEach(function(t){var on=t.id==='jkIpTab';t.classList.toggle('active',on);t.setAttribute('aria-selected',on)});
+ load();
+}
+function init(){
+ var tabs=document.querySelector('.admin-section-tabs');if(!tabs||$('jkIpTab'))return;
+ var tab=document.createElement('button');tab.type='button';tab.id='jkIpTab';tab.className='admin-section-tab';tab.setAttribute('role','tab');tab.textContent='تطبيقات بلس للآيباد';tabs.appendChild(tab);
+ var sec=document.createElement('div');sec.id='jkIpSection';sec.hidden=true;sec.setAttribute('role','tabpanel');
+ function f(id,label,extra){return '<label for="'+id+'">'+label+'</label><input id="'+id+'" class="account-field" '+extra+'>'}
+ sec.innerHTML='<div class="joker-orders-heading"><h1>تطبيقات بلس للآيباد</h1></div><form id="jkIpForm" class="joker-product-admin-form"><input type="hidden" id="jkIpId">'+f('jkIpTitle','اسم التطبيق','maxlength="160" required')+f('jkIpPrice','السعر (د.ك)','type="number" min="0" step="0.001" required')+f('jkIpDesc','الوصف','maxlength="1200"')+f('jkIpImg','رابط الأيقونة (اختياري)','type="url"')+'<label class="joker-product-active"><input type="checkbox" id="jkIpActive" checked> مفعّل</label><div class="joker-product-admin-actions"><button type="submit" class="joker-coupon-save" id="jkIpSave">حفظ التطبيق</button><button type="button" class="joker-orders-refresh" id="jkIpCancel">إلغاء</button></div><p id="jkIpMsg" class="account-status" role="status"></p></form><div id="jkIpList"></div>';
+ tabs.parentNode.appendChild(sec);
+ $('jkIpForm').addEventListener('submit',save);$('jkIpCancel').onclick=reset;$('jkIpList').addEventListener('click',click);tab.onclick=show;
+ tabs.addEventListener('click',function(e){var t=e.target.closest('.admin-section-tab');if(t&&t!==tab){sec.hidden=true;tab.classList.remove('active');tab.setAttribute('aria-selected','false')}},true);
+ var sel=$('jokerProductSection');if(sel)sel.add(new Option('تطبيقات بلس للآيباد',KEY));
+}
+if(document.readyState==='complete')init();else window.addEventListener('load',init);
+})();
+</script>
 </body>
 </html>
 
@@ -6477,3 +6550,4 @@ button,a,.nav-item{touch-action:manipulation}
   }
 })();
 </script>
+
