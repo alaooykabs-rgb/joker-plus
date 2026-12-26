@@ -6610,6 +6610,55 @@ if(document.readyState==='complete')init();else window.addEventListener('load',i
 @media(max-width:700px){#storePage .joker-3d-hero{min-height:530px!important;padding:28px 14px 48px!important}#storePage .joker-hero-layout{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;min-height:450px}#storePage .joker-hero-copy{grid-row:1;text-align:center;max-width:330px;margin:0 auto;align-self:start}#storePage .joker-hero-eyebrow{margin-bottom:8px;font-size:8px}#storePage .joker-hero-copy h1{font-size:clamp(25px,7vw,34px);line-height:1.25}#storePage .joker-hero-copy p{font-size:12px;margin:7px auto 10px;line-height:1.6}#storePage .joker-hero-rule{margin:auto;width:155px;font-size:8px}#storePage .joker-hero-device{height:315px;margin-top:-3px}#storePage .joker-hero-phone{width:132px;height:263px;border-radius:31px;padding:5px}#storePage .joker-hero-screen{border-radius:26px}#storePage .joker-hero-emblem{width:68px;height:68px}#storePage .joker-hero-screen-center strong{font-size:13px}#storePage .joker-hero-screen-center small{font-size:5px}#storePage .joker-hero-dock{bottom:17px;gap:6px;padding:6px 8px}#storePage .joker-hero-dock i{width:14px;height:14px}#storePage .joker-hero-island{width:55px;height:15px}#storePage .joker-hero-device-caption{bottom:0}#storePage .joker-hero-orbit{width:245px;height:90px}#storePage .joker-3d-hero .joker-banner-app-float{width:32px!important;height:32px!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(1){left:calc(50% - 112px)!important;top:62%!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(2){left:calc(50% - 135px)!important;top:76%!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(3){left:calc(50% - 112px)!important;top:88%!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(4){display:none!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(5){left:calc(50% + 112px)!important;top:62%!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(6){left:calc(50% + 135px)!important;top:76%!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(7){left:calc(50% + 112px)!important;top:88%!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(8){display:none!important}#storePage .joker-hero-bottomline{bottom:15px;font-size:7px;gap:8px}}
 @media(max-width:380px){#storePage .joker-3d-hero{min-height:510px!important;padding-inline:9px!important}#storePage .joker-hero-device{height:300px}#storePage .joker-hero-phone{width:122px;height:244px}#storePage .joker-3d-hero .joker-banner-app-float{width:28px!important;height:28px!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(1),#storePage .joker-3d-hero .joker-banner-app-float:nth-child(5){top:63%!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(2),#storePage .joker-3d-hero .joker-banner-app-float:nth-child(6){top:77%!important}#storePage .joker-3d-hero .joker-banner-app-float:nth-child(3),#storePage .joker-3d-hero .joker-banner-app-float:nth-child(7){top:89%!important}}
 @media(prefers-reduced-motion:reduce){#storePage .joker-3d-hero .joker-hero-phone,#storePage .joker-3d-hero .joker-hero-emblem,#storePage .joker-3d-hero .joker-banner-app-float{animation:none!important;transition:none!important}}
+
+/* iPhone 12 Pro: real-world body proportions (146.7 × 71.5 × 7.4 mm) */
+#storePage .joker-3d-hero .joker-hero-phone{
+  width:clamp(143px,16.2vw,174px)!important;
+  height:auto!important;
+  aspect-ratio:71.5 / 146.7!important;
+  box-sizing:border-box!important;
+  padding:5px!important;
+  border-radius:clamp(27px,3.2vw,34px)!important;
+  background:linear-gradient(90deg,#27232b 0%,#d1cbd2 2.5%,#77717c 4%,#24212a 8%,#17141b 91%,#a9a2ad 96%,#39333e 98%,#151219 100%)!important;
+  box-shadow:0 0 0 1px #e8e2ebaa,0 0 0 2.5px #09080c,0 18px 36px #000d,0 32px 64px #0009,inset 0 0 0 1px #ffffff70!important;
+}
+#storePage .joker-3d-hero .joker-hero-screen{
+  border-radius:calc(clamp(27px,3.2vw,34px) - 5px)!important;
+  background:radial-gradient(ellipse at 50% 35%,#482260 0,transparent 48%),linear-gradient(155deg,#1c1227,#09070d 78%)!important;
+  box-shadow:inset 0 0 0 1px #ffffff28,inset 0 -35px 55px #0008!important;
+}
+/* The 12 Pro has a classic TrueDepth notch, not Dynamic Island. */
+#storePage .joker-3d-hero .joker-hero-island{
+  top:0!important;left:50%!important;transform:translateX(-50%)!important;
+  width:clamp(75px,8.5vw,91px)!important;height:23px!important;
+  border-radius:0 0 15px 15px!important;background:#020203!important;
+  box-shadow:0 1px 2px #ffffff18!important;
+}
+#storePage .joker-3d-hero .joker-hero-island::before{
+  content:"";position:absolute;left:50%;top:7px;transform:translateX(-50%);
+  width:31px;height:4px;border-radius:8px;background:#17171b;
+  box-shadow:inset 0 1px 1px #000,0 0 1px #ffffff22;
+}
+#storePage .joker-3d-hero .joker-hero-island i{
+  right:13px!important;top:7px!important;width:6px!important;height:6px!important;
+  background:radial-gradient(circle at 35% 35%,#344b73,#090d18 72%)!important;
+  box-shadow:0 0 2px #6079a5!important;
+}
+#storePage .joker-3d-hero .joker-hero-status{top:7px!important;font-size:7px!important}
+#storePage .joker-3d-hero .joker-hero-side{width:2.5px!important;background:linear-gradient(90deg,#39333f,#d0c8d3,#625b68)!important}
+#storePage .joker-3d-hero .joker-hero-side.side-left{left:-2.5px!important;top:68px!important;height:28px!important;box-shadow:0 39px 0 #aaa0b0}
+#storePage .joker-3d-hero .joker-hero-side.side-right{right:-2.5px!important;top:83px!important;height:47px!important}
+#storePage .joker-3d-hero .joker-hero-homebar{width:36%!important;height:3px!important;bottom:6px!important}
+@media(max-width:700px){
+ #storePage .joker-3d-hero .joker-hero-phone{width:140px!important;height:auto!important;aspect-ratio:71.5 / 146.7!important;border-radius:29px!important;padding:5px!important}
+ #storePage .joker-3d-hero .joker-hero-screen{border-radius:24px!important}
+ #storePage .joker-3d-hero .joker-hero-island{width:76px!important;height:21px!important}
+ #storePage .joker-3d-hero .joker-hero-island::before{top:6px;width:28px;height:4px}
+ #storePage .joker-3d-hero .joker-hero-island i{top:6px!important;right:11px!important}
+ #storePage .joker-3d-hero .joker-hero-status{top:6px!important}
+}
+@media(max-width:380px){#storePage .joker-3d-hero .joker-hero-phone{width:132px!important;height:auto!important;aspect-ratio:71.5 / 146.7!important}}
+
 </style>
 <script id="joker-3d-hero-interaction">
 (function(){
